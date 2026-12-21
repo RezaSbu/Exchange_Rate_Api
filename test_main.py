@@ -1,8 +1,21 @@
 import pytest
 from fastapi.testclient import TestClient
-from main import app
+from main import app, currency_code_to_name
 
 client = TestClient(app)
+
+def test_list_currencies():
+    """Test that /currencies lists every supported currency code and name."""
+    response = client.get("/currencies")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["count"] == len(currency_code_to_name) == 36
+    assert len(data["currencies"]) == data["count"]
+    codes = {item["code"] for item in data["currencies"]}
+    assert {"USD", "EUR", "AED", "GBP", "TRY"} <= codes
+    usd = next(item for item in data["currencies"] if item["code"] == "USD")
+    assert usd["name"] == "USD (US Dollar)"
+    assert all(item["code"] and item["name"] for item in data["currencies"])
 
 def test_fetch_currency_prices_success(requests_mock):
     """Test that fetching currency prices works correctly."""
