@@ -85,6 +85,17 @@ currency_code_to_name = {
     "TMT": "TMT (Turkmenistani Manat)"
 }
 
+@app.get("/currencies")
+def list_currencies():
+    """List every supported currency code and its display name."""
+    return {
+        "count": len(currency_code_to_name),
+        "currencies": [
+            {"code": code, "name": name}
+            for code, name in currency_code_to_name.items()
+        ],
+    }
+
 def get_live_price(currency_row):
     price_cell = currency_row.find('td', {'class': 'nf'})
     if price_cell:

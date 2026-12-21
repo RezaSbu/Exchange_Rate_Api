@@ -8,6 +8,7 @@ A lightweight **FastAPI** service that scrapes **live currency prices** and comp
 
 - Live prices for 36+ currencies (scraped from tgju.org)
 - Currency-to-currency exchange rate calculation
+- Discovery of supported currencies and codes via `/currencies`
 - Built-in tests
 
 ## Tech Stack
@@ -21,6 +22,7 @@ A lightweight **FastAPI** service that scrapes **live currency prices** and comp
 
 | Method | Endpoint | Description |
 |---|---|---|
+| `GET` | `/currencies` | List all supported currency codes and names |
 | `GET` | `/currency-prices` | Live price for every supported currency |
 | `GET` | `/exchange-rate?currency1=USD&currency2=EUR` | Exchange rate between two currencies (accepts names or codes) |
 
