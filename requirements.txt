@@ -4,4 +4,4 @@ requests
 beautifulsoup4
 pytest
 requests-mock
-httpx2>=2.18.1,<3
+httpx2>=2.18.2,<3
